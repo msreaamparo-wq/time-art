@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Gallery of Us</title>
+  <meta name="description" content="A time-traveling gallery of our first year together.">
+  <meta name="theme-color" content="#16233F">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Homemade+Apple&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader" class="loader" role="status">
+    <svg class="loader-frame" viewBox="0 0 120 150" aria-hidden="true">
+      <rect x="6" y="6" width="108" height="138" rx="2" />
+      <rect x="18" y="18" width="84" height="114" rx="1" />
+    </svg>
+    <p class="loader-text">Opening the gallery…</p>
+  </div>
+
+  <div class="wall" aria-hidden="true">
+    <img class="backdrop" id="backdrop" alt="">
+    <div class="spotlight"></div>
+  </div>
+
+  <header class="top">
+    <p class="brand">The Gallery of Us</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=Best+Part+Daniel+Caesar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      Play our song
+    </a>
+  </header>
+
+  <main class="room" id="room" aria-live="polite">
+    <section class="exhibit" id="exhibit">
+      <div class="frames" id="frames"></div>
+      <div class="placard" id="placard"></div>
+    </section>
+    <section class="finale" id="finale" hidden>
+      <div class="finale-art">
+        <div class="floaters" id="floaters" aria-hidden="true"></div>
+        <figure class="frame frame-hero" id="heroFrame"></figure>
+        <img class="bouquet" id="bouquet" alt="A bouquet of blue tulips">
+      </div>
+      <article class="letter" id="letter" tabindex="0" aria-label="A letter for you">
+        <p class="letter-body" id="letterBody"></p>
+        <button class="letter-skip" id="letterSkip" type="button">Show the whole letter</button>
+      </article>
+    </section>
+  </main>
+
+  <nav class="dial-wrap" aria-label="Travel through our year">
+    <p class="hint" id="hint">Drag the dates to travel through our year</p>
+    <button class="step prev" id="prev" type="button" aria-label="Previous memory">‹</button>
+    <div class="dial" id="dial" tabindex="0" role="listbox" aria-label="Dates"></div>
+    <button class="step next" id="next" type="button" aria-label="Next memory">›</button>
+    <span class="needle" aria-hidden="true"></span>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

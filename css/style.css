@@ -128,6 +128,13 @@ body.is-finale .wall { background: radial-gradient(110% 90% at 50% 25%, #2b4a86 
 .frames .frame img { width: auto; height: auto; max-height: min(52vh, 540px); max-width: min(70vw, 620px); }
 .frames.two .frame img { max-height: min(44vh, 460px); max-width: 34vw; }
 .frames .frame:not(.missing) .mat { line-height: 0; }
+.frames.n3, .frames.n4 { flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.6vw, 36px); }
+.frames.n3 .frame img { max-height: min(42vh, 420px); max-width: 22vw; }
+.frames.n4 .frame { padding: 8px; }
+.frames.n4 .frame .mat { padding: clamp(10px, 1.6vw, 18px); }
+.frames.n4 .frame img { max-height: min(40vh, 380px); max-width: 15vw; }
+.frames.n3 .frame:nth-child(2), .frames.n4 .frame:nth-child(2) { margin-bottom: 0; transform: translateY(-18px); }
+.frames.n4 .frame:nth-child(3) { transform: translateY(12px); }
 .frame.missing img { width: 260px; height: 320px; }
 .frames.two .frame:nth-child(2) { margin-bottom: 36px; }
 .frame.missing img { visibility: hidden; }
@@ -161,8 +168,9 @@ body.is-finale .wall { background: radial-gradient(110% 90% at 50% 25%, #2b4a86 
 }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 .finale-art { position: relative; display: grid; place-items: center; min-height: min(62vh, 560px); }
-.frame-hero { z-index: 2; width: min(100%, 380px); }
-.frame-hero .mat { aspect-ratio: 4 / 5; }
+.frame-hero { z-index: 2; }
+.frame-hero .mat { line-height: 0; }
+.frame-hero img { width: auto; max-width: min(78vw, 380px); max-height: min(58vh, 540px); }
 .bouquet {
   position: absolute; z-index: 3; left: -2%; bottom: -4%;
   width: clamp(110px, 16vw, 190px);
@@ -282,10 +290,13 @@ body.is-finale .wall { background: radial-gradient(110% 90% at 50% 25%, #2b4a86 
   .frames .frame img { max-width: 72vw; max-height: 46vh; }
   .frames.two .frame img { max-width: 36vw; max-height: 34vh; }
   .frame.missing img { width: 36vw; height: 44vw; }
+  .frames.n3, .frames.n4 { gap: 14px; }
+  .frames.n3 .frame img, .frames.n4 .frame img { max-width: 32vw; max-height: 26vh; }
+  .frames.n3 .frame, .frames.n4 .frame { transform: none !important; }
   .frames.two .frame:nth-child(2) { margin-bottom: 0; margin-top: 28px; }
   .finale { grid-template-columns: 1fr; padding-top: 8px; }
   .finale-art { min-height: 0; padding: 24px 0 12px; }
-  .frame-hero { width: min(72vw, 300px); }
+  .frame-hero img { max-height: 48vh; }
   .letter { margin: 0 auto 8px; }
   .step { display: none; }
 }

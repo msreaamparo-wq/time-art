@@ -9,6 +9,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let current = -1;
 let typingTimer = null;
+let typingDelay = null;
 
 /* ---------- helpers ---------- */
 function frame(src, alt, cls = '') {
@@ -143,7 +144,7 @@ function show(i) {
 
 function renderExhibit(stop, i) {
   const frames = $('frames');
-  frames.className = 'frames' + (stop.photos.length > 1 ? ' two' : '');
+  frames.className = `frames n${Math.min(stop.photos.length, 4)}` + (stop.photos.length > 1 ? ' two' : '');
   frames.replaceChildren(...stop.photos.map((p, k) => frame(p, `${stop.title}, photo ${k + 1}`)));
   $('placard').innerHTML = `
     <h1>${stop.title}</h1>
@@ -190,6 +191,7 @@ function showFinale(stop) {
 /* ---------- letter ---------- */
 function stopTyping() {
   clearInterval(typingTimer);
+  clearTimeout(typingDelay);
   typingTimer = null;
 }
 
@@ -210,7 +212,7 @@ function typeLetter() {
   body.textContent = '';
   body.classList.add('typing');
   $('letterSkip').hidden = false;
-  setTimeout(() => {
+  typingDelay = setTimeout(() => {
     typingTimer = setInterval(() => {
       n += 1;
       body.textContent = chars.slice(0, n).join('');

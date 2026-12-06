@@ -228,9 +228,9 @@ export function initDialerScroll() {
 
 		let itemToCenter;
 		if (initialYear === 'Today') {
-			itemToCenter = dialer.querySelector('li:last-child');
+			itemToCenter = dialer.querySelector('li[data-year="Today"]');
 		} else {
-			itemToCenter = dialer.querySelector(`li[data-year="${initialYear}"]`) || dialer.querySelector('li:last-child');
+			itemToCenter = dialer.querySelector(`li[data-year="${initialYear}"]`) || dialer.querySelector('li[data-year="Today"]');
 		}
 
 		const dialerCenter = dialer.offsetWidth / 2;

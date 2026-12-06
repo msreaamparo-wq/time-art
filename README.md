@@ -1,10 +1,14 @@
-# The Gallery of Us
+# Our Time-traveling Love Gallery
 
-A time-traveling art gallery of our first year together, from Nov 19, 2025 to our 1st anniversary on Dec 19, 2026.
-Drag the dates at the bottom to walk from room to room. The last room holds a letter.
+A gallery of our first year together, from Nov 19, 2025 to our 1st anniversary on Dec 19, 2026.
+Drag the dial at the bottom to travel through the dates. Click a photo to open it, drag photos around,
+and click the label at the top to rehang a room. The last room holds a letter.
 
-Inspired by the "Time-Traveling Art Gallery" pen by notbigmuzzy.
+Based on [GoghWithTheFlow](https://github.com/notbigmuzzy/goghwiththeflow) (the "Time-Traveling Art Gallery")
+by notbigmuzzy, licensed GPL-2.0. Changes: the Met Museum paintings were replaced with our own photos
+(`src/data.js`, `public/images/us/`), era music was removed in favor of a link to our song,
+the dial shows our dates, and the last room holds a letter.
 
-- Static site: `index.html`, `css/`, `js/`, photos in `assets/images/`
-- Tests: `npm test`
-- Add a new month: put the photo in `assets/images/` and add one entry to `STOPS` in `js/data.js`
+- `npm install`, then `npm run dev` to preview and `npm run build` to build
+- `npm test` checks that every photo in `src/data.js` exists
+- Add a month: put photos in `public/images/us/` and add a stop to `STOPS` in `src/data.js`

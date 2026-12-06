@@ -6,7 +6,7 @@ and click the label at the top to rehang a room. The last room holds a letter.
 
 Based on [GoghWithTheFlow](https://github.com/notbigmuzzy/goghwiththeflow) (the "Time-Traveling Art Gallery")
 by notbigmuzzy, licensed GPL-2.0. Changes: the Met Museum paintings were replaced with our own photos
-(`src/data.js`, `public/images/us/`), era music was removed in favor of a link to our song,
+(`src/data.js`, `public/images/us/`), era music was removed in favor of our song, played in-page through the official YouTube embed,
 the dial shows our dates, and the last room holds a letter.
 
 - `npm install`, then `npm run dev` to preview and `npm run build` to build

@@ -49,7 +49,6 @@ Happy 1st anniversary. 💙
 
 — Rea`;
 
-export const SONG_URL = 'https://www.youtube.com/results?search_query=Best+Part+Daniel+Caesar';
 
 // A room from the future, past "Today" on the dial
 export const FUTURE = {

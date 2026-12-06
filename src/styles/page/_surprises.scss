@@ -560,3 +560,132 @@ $tulip: #4f7fe0;
 		animation: none !important;
 	}
 }
+
+/* ---------- our song ---------- */
+.song-card {
+	position: fixed;
+	z-index: 1300;
+	left: 12px;
+	top: 40px;
+	width: 220px;
+	border: 3px ridge rgba($gold, 0.72);
+	border-radius: 4px;
+	background: $paper;
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	transform: translateY(-8px);
+	transition: opacity 0.4s ease, transform 0.4s ease, width 0.3s ease;
+
+	&.show {
+		opacity: 1;
+		transform: none;
+	}
+
+	.song-frame {
+		aspect-ratio: 16 / 9;
+		background: #000;
+		overflow: hidden;
+		transition: max-height 0.3s ease;
+		max-height: 140px;
+
+		iframe {
+			display: block;
+			width: 100%;
+			height: 100%;
+			border: 0;
+		}
+	}
+
+	&.mini {
+		width: 190px;
+
+		.song-frame {
+			max-height: 0;
+		}
+	}
+
+	.song-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 8px;
+		color: $ink;
+	}
+
+	.song-note {
+		color: $tulip;
+		font-size: 16px;
+		animation: heart-breathe-plain 1.6s ease-in-out infinite;
+	}
+
+	&.paused .song-note {
+		animation: none;
+		opacity: 0.5;
+	}
+
+	.song-text {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-width: 0;
+		line-height: 1.2;
+
+		b {
+			font-family: 'Cinzel', serif;
+			font-size: 13px;
+			font-weight: 400;
+		}
+
+		i {
+			font-style: normal;
+			font-size: 10px;
+			color: #8a7a5c;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	.song-btn {
+		flex: none;
+		min-width: 28px;
+		height: 26px;
+		padding: 0 8px;
+		border: 1px solid rgba($gold, 0.7);
+		border-radius: 999px;
+		background: #fff;
+		color: $ink;
+		font: inherit;
+		font-size: 11px;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid $gold;
+			outline-offset: 2px;
+		}
+	}
+}
+
+#playerWrapper {
+	cursor: pointer;
+}
+
+@media (max-width: 767px) {
+	.song-card {
+		width: 180px;
+
+		.song-frame {
+			max-height: 102px;
+		}
+	}
+
+	.heart-chip {
+		top: 40px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.song-card .song-note {
+		animation: none !important;
+	}
+}

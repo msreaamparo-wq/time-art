@@ -1,3 +1,4 @@
+import { playSong } from './song.js';
 import { TOGETHER_SINCE, HEART_ROOMS, SECRET_MESSAGE, CAPSULE_OPENS, CAPSULE_MESSAGE } from '../data.js';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +49,7 @@ export function showTicket() {
 				<span class="stub-cta">Tap to tear</span>
 			</span>
 		</button>
-		<p class="ticket-hint">Psst. A little 💙 is hidden in every room. Find all ten.</p>
+		<p class="ticket-hint">Turn your sound on. Psst: a little 💙 is hidden in every room. Find all ten.</p>
 	`;
 	document.body.appendChild(overlay);
 
@@ -57,6 +58,7 @@ export function showTicket() {
 
 	overlay.querySelector('.ticket').addEventListener('click', () => {
 		clearInterval(tick);
+		playSong();
 		overlay.classList.add('torn');
 		setTimeout(() => overlay.remove(), reduceMotion() ? 0 : 1300);
 	}, { once: true });

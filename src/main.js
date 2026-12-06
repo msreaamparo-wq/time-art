@@ -8,6 +8,7 @@ import { initNavBar } from './components/navbarLogic.js'
 import { initKeyboard } from './components/keyboard.js'
 import { showTicket } from './components/surprises.js'
 import { initSongButtons } from './components/song.js'
+import { grandOpening, maybeAnniversaryDay, initLanding } from './components/moments.js'
 
 localStorage.removeItem('currentYear');
 
@@ -28,4 +29,5 @@ initDialerScroll()
 initNavBar()
 initKeyboard()
 initSongButtons()
-showTicket()
+initLanding()
+showTicket(() => { grandOpening().then(() => maybeAnniversaryDay()) })

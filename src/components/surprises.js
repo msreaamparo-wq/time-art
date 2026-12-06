@@ -32,7 +32,7 @@ function togetherText() {
 
 /* ---------- 1. admission ticket ---------- */
 
-export function showTicket() {
+export function showTicket(onEnter = () => {}) {
 	const overlay = document.createElement('div');
 	overlay.className = 'ticket-overlay';
 	overlay.innerHTML = `
@@ -59,6 +59,7 @@ export function showTicket() {
 	overlay.querySelector('.ticket').addEventListener('click', () => {
 		clearInterval(tick);
 		playSong();
+		onEnter();
 		overlay.classList.add('torn');
 		setTimeout(() => overlay.remove(), reduceMotion() ? 0 : 1300);
 	}, { once: true });
@@ -165,13 +166,17 @@ function burstFrom(el, count) {
 
 /* ---------- 4. cards (secret message and the last question) ---------- */
 
-function showCard(html) {
+export function showCard(html, { onClose, wide = false } = {}) {
 	const wrap = document.createElement('div');
 	wrap.className = 'card-overlay';
-	wrap.innerHTML = `<div class="love-card" role="dialog" aria-modal="true">${html}</div>`;
+	wrap.innerHTML = `<div class="love-card${wide ? ' wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
 	document.body.appendChild(wrap);
 	requestAnimationFrame(() => wrap.classList.add('show'));
+	let closed = false;
 	const close = () => {
+		if (closed) return;
+		closed = true;
+		if (onClose) onClose();
 		wrap.classList.remove('show');
 		setTimeout(() => wrap.remove(), 350);
 	};

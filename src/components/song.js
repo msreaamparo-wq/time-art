@@ -45,6 +45,8 @@ function buildPlayer() {
 	card.querySelector('[data-song-toggle]').addEventListener('click', toggleSong);
 	card.querySelector('[data-song-min]').addEventListener('click', () => card.classList.toggle('mini'));
 	requestAnimationFrame(() => card.classList.add('show'));
+	// Fold the video away after a moment so it doesn't cover the photos; the song keeps playing
+	setTimeout(() => card.classList.add('mini'), 6000);
 }
 
 export function playSong() {
@@ -78,4 +80,14 @@ export function initSongButtons() {
 		e.preventDefault();
 		toggleSong();
 	});
+}
+
+// Lets the voice note quiet the song, then bring it back.
+export function pauseSongFor() {
+	const wasPlaying = playing;
+	if (playing) {
+		command('pauseVideo');
+		setPlaying(false);
+	}
+	return () => { if (wasPlaying) playSong(); };
 }

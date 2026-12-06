@@ -240,7 +240,7 @@ export function initDialerScroll() {
 		dialer.scrollLeft = targetScroll;
 		lastScrollPos = targetScroll;
 		setActiveItem(itemToCenter);
-
+		document.body.classList.toggle('on-landing', !itemToCenter.matches('[data-year="Today"]') ? false : true);
 
 		if (initialYear !== 'Today') {
 			timeline.classList.add('dialing');
@@ -312,6 +312,7 @@ export function initDialerScroll() {
 		const viewportWidth = window.innerWidth;
 		const isMobile = viewportWidth < 768;
 
+		document.body.classList.toggle('on-landing', year === 'Today');
 		gallery.classList.remove(...gallery.classList);
 		gallery.classList.add(tone);
 

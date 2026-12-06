@@ -1,0 +1,422 @@
+$paper: #f6f0e3;
+$paper-dark: #d9cdbc;
+$gold: #ad943e;
+$ink: #2c3550;
+$night: #12121a;
+$tulip: #4f7fe0;
+
+/* ---------- admission ticket ---------- */
+.ticket-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	padding: 24px;
+	background: radial-gradient(120% 90% at 50% 30%, #262338 0%, $night 70%);
+	transition: opacity 0.8s ease 0.45s, visibility 0.8s ease 0.45s;
+
+	&.torn {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+
+		.ticket-stub {
+			transform: translate(40px, 90px) rotate(24deg);
+			opacity: 0;
+		}
+
+		.ticket-main {
+			transform: translateY(-14px) scale(1.02);
+		}
+
+		.ticket-hint {
+			opacity: 0;
+		}
+	}
+}
+
+.ticket {
+	display: flex;
+	width: min(560px, 92vw);
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	font: inherit;
+	color: $ink;
+	filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+	animation: ticket-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+	&:focus-visible {
+		outline: 2px solid $gold;
+		outline-offset: 6px;
+	}
+}
+
+@keyframes ticket-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px) rotate(-2deg);
+	}
+}
+
+.ticket-main,
+.ticket-stub {
+	display: flex;
+	flex-direction: column;
+	background: $paper;
+	transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.7s ease;
+}
+
+.ticket-main {
+	flex: 1;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 26px 26px 24px;
+	border: 4px ridge rgba($gold, 0.72);
+	border-right: 0;
+	border-radius: 4px 0 0 4px;
+	text-align: left;
+	/* notches where the stub tears off */
+	-webkit-mask: radial-gradient(circle 10px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle 10px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+	mask: radial-gradient(circle 10px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle 10px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.ticket-kicker {
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	color: #8a7a5c;
+}
+
+.ticket-title {
+	font-family: 'Cinzel', serif;
+	font-size: clamp(22px, 5vw, 30px);
+	line-height: 1.2;
+}
+
+.ticket-admit {
+	font-family: 'Homemade Apple', cursive;
+	font-size: clamp(14px, 3.4vw, 17px);
+	color: $tulip;
+	margin-top: 4px;
+}
+
+.ticket-together {
+	margin-top: 6px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #5b5240;
+
+	b {
+		color: $ink;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.ticket-stub {
+	width: clamp(92px, 22vw, 120px);
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 16px 8px;
+	border: 4px ridge rgba($gold, 0.72);
+	border-left: 2px dashed rgba($gold, 0.6);
+	border-radius: 0 4px 4px 0;
+	background: $paper-dark;
+	transform-origin: 0 100%;
+
+	.stub-no {
+		font-size: 11px;
+		color: #6f624a;
+	}
+
+	.stub-date {
+		font-family: 'Cinzel', serif;
+		font-size: 20px;
+	}
+
+	.stub-cta {
+		font-size: 11px;
+		color: $tulip;
+		animation: stub-pulse 1.8s ease-in-out infinite;
+	}
+}
+
+@keyframes stub-pulse {
+	50% {
+		opacity: 0.45;
+	}
+}
+
+.ticket-hint {
+	margin: 0;
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.7);
+	text-align: center;
+	transition: opacity 0.4s ease;
+}
+
+/* ---------- hidden hearts ---------- */
+.hidden-heart {
+	position: absolute;
+	z-index: 5;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 15px;
+	line-height: 30px;
+	cursor: pointer;
+	pointer-events: all;
+	opacity: 0.5;
+	transform: translate(-50%, -50%);
+	animation: heart-breathe 3.2s ease-in-out infinite;
+	transition: opacity 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		opacity: 1;
+	}
+
+	&.caught {
+		animation: heart-caught 0.6s ease forwards;
+	}
+}
+
+@keyframes heart-breathe {
+	50% {
+		transform: translate(-50%, -50%) scale(1.18);
+		opacity: 0.72;
+	}
+}
+
+@keyframes heart-caught {
+	to {
+		transform: translate(-50%, -80%) scale(2.4);
+		opacity: 0;
+	}
+}
+
+.heart-chip {
+	position: fixed;
+	z-index: 1200;
+	top: 40px;
+	right: 12px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.5);
+	color: #3a3550;
+	font-size: 12px;
+	backdrop-filter: blur(6px);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+	&.complete {
+		background: rgba($paper, 0.9);
+		outline: 1px solid rgba($gold, 0.7);
+	}
+}
+
+.mini-heart {
+	position: fixed;
+	z-index: 9500;
+	font-size: 14px;
+	pointer-events: none;
+	transform: translate(-50%, -50%);
+	animation: mini-heart 0.85s ease-out forwards;
+}
+
+@keyframes mini-heart {
+	to {
+		transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.6);
+		opacity: 0;
+	}
+}
+
+/* ---------- petals ---------- */
+.petal-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 8500;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.petal {
+	position: absolute;
+	top: -40px;
+	border-radius: 80% 0 80% 0;
+	background: linear-gradient(135deg, #9cc0ff 0%, $tulip 55%, #2f57b8 100%);
+	opacity: 0.9;
+	animation: petal-fall linear forwards;
+}
+
+@keyframes petal-fall {
+	to {
+		transform: translate(var(--drift), 110vh) rotate(var(--spin));
+		opacity: 0.2;
+	}
+}
+
+/* ---------- open me last (on the wall) ---------- */
+#mainPage .pane .photo.is-question {
+	.img-wrapper {
+		background: $tulip;
+		container-type: size;
+	}
+
+	.question-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4cqh;
+		width: 100%;
+		height: 100%;
+		color: #fff;
+		background: radial-gradient(circle at 50% 35%, #7fa6f0 0%, $tulip 55%, #2f57b8 100%);
+		box-shadow: inset 2px 8px 16px rgba(0, 0, 0, 0.3);
+	}
+
+	.q-seal {
+		font-size: 16cqh;
+		animation: heart-breathe-plain 2.6s ease-in-out infinite;
+	}
+
+	.q-title {
+		font-family: 'Cinzel', serif;
+		font-size: 8cqh;
+		text-align: center;
+		line-height: 1.15;
+	}
+
+	.q-hint {
+		font-size: 4.5cqh;
+		opacity: 0.8;
+	}
+}
+
+@keyframes heart-breathe-plain {
+	50% {
+		transform: scale(1.12);
+	}
+}
+
+/* ---------- message cards ---------- */
+.card-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(18, 18, 26, 0.55);
+	backdrop-filter: blur(6px);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+
+	&.show {
+		opacity: 1;
+
+		.love-card {
+			transform: none;
+		}
+	}
+}
+
+.love-card {
+	position: relative;
+	width: min(440px, 100%);
+	min-height: 240px;
+	padding: 30px 28px 26px;
+	border: 4px ridge rgba($gold, 0.72);
+	border-radius: 4px;
+	background: $paper;
+	color: $ink;
+	text-align: center;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+	transform: translateY(16px) scale(0.98);
+	transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-kicker {
+	margin: 0 0 6px;
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	color: #8a7a5c;
+}
+
+.card-title {
+	margin: 0 0 14px;
+	font-family: 'Cinzel', serif;
+	font-size: clamp(22px, 5vw, 28px);
+	font-weight: 400;
+	line-height: 1.25;
+}
+
+.card-body {
+	margin: 0 0 20px;
+	font-family: 'Homemade Apple', cursive;
+	font-size: 15px;
+	line-height: 2;
+}
+
+.q-buttons {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+	min-height: 150px;
+	align-items: center;
+}
+
+.card-btn {
+	padding: 10px 20px;
+	border: 1px solid rgba($gold, 0.8);
+	border-radius: 999px;
+	background: #fff;
+	color: $ink;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease;
+
+	&.yes,
+	&[data-close] {
+		background: $tulip;
+		border-color: $tulip;
+		color: #fff;
+	}
+
+	&.yes:hover,
+	&[data-close]:hover {
+		background: #2f57b8;
+	}
+
+	&.no.running {
+		position: absolute;
+		transition: left 0.25s ease, top 0.25s ease;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $gold;
+		outline-offset: 3px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ticket,
+	.ticket-stub .stub-cta,
+	.hidden-heart,
+	.q-seal {
+		animation: none !important;
+	}
+}

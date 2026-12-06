@@ -1,0 +1,172 @@
+#preloader {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+
+	.pane {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 100%;
+
+		.panel {
+			display: block;
+			position: absolute;
+			background-color: rgba(255, 255, 255, 0.15);
+			border-radius: 2px;
+			clip-path: polygon(0% 0%, 0% 100%, 2.5% 100%, 2.5% 2.5%, 97.5% 2.5%, 97.5% 97.5%, 2.5% 97.5%, 2.5% 100%, 100% 100%, 100% 0%);
+		}
+	}
+
+	.pane-background {
+		.page-background {
+			display: block;
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+			object-position: center;
+			opacity: 0.4;
+			filter: blur(20px);
+			transition: filter 0.5s ease;
+		}
+	}
+
+	.pane-further {
+		opacity: 0;
+		bottom: -20px;
+		transform: translateY(0) scale(0.95);
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.pane-middle {
+		opacity: 0;
+		bottom: -30px;
+		transform: scale(0.9);
+		transition: transform 0.3s ease, opacity 0.3s ease;
+		transition-delay: 0.15s;
+	}
+
+	.pane-closer {
+		opacity: 0;
+		bottom: -40px;
+		transform: scale(0.85);
+		transition: transform 0.4s ease, opacity 0.4s ease;
+		transition-delay: 0.3s;
+	}
+
+	.pane-window {
+		// opacity: 0;
+		top: -50px;
+		transform: translateY(0);
+		transition: transform 2s ease, opacity 0.5s ease;
+		transition-delay: 0.1s;
+	}
+
+	&.loading {
+		.pane-further {
+			opacity: 1;
+			transform: translateY(-20px) scale(1);
+		}
+
+		.pane-middle {
+			opacity: 1;
+			transform: translateY(-30px) scale(1);
+		}
+
+		.pane-closer {
+			opacity: 1;
+			transform: translateY(-40px) scale(1);
+		}
+
+		.pane-window {
+			opacity: 1;
+			transform: translateY(100px);
+		}
+	}
+
+	.wind-particle {
+		position: absolute;
+		background: rgba(255, 255, 255, 0.5);
+		border-radius: 50%;
+		opacity: 0;
+		animation: windFloat 5s infinite ease-in-out;
+	}
+
+	&.downloading {
+		.panel {
+			overflow: hidden;
+
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+				transform: translateX(-100%);
+				animation: shimmer 1.5s infinite;
+			}
+
+			&:nth-child(even)::after {
+				background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+				transform: translateY(-100%);
+				animation-name: shimmer-vertical;
+			}
+
+			&:nth-child(3n)::after {
+				animation-duration: 2s;
+				animation-direction: reverse;
+			}
+
+			&:nth-child(5)::after {
+				background: linear-gradient(45deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+				transform: translate(-100%, -100%);
+				animation-name: shimmer-diagonal;
+			}
+		}
+	}
+
+	@keyframes shimmer {
+		100% {
+			transform: translateX(100%);
+		}
+	}
+
+	@keyframes shimmer-vertical {
+		100% {
+			transform: translateY(100%);
+		}
+	}
+
+	@keyframes shimmer-diagonal {
+		100% {
+			transform: translate(100%, 100%);
+		}
+	}
+
+	@keyframes windFloat {
+		0% {
+			opacity: 0;
+			transform: translateX(0) translateY(0);
+		}
+
+		10% {
+			opacity: 1;
+		}
+
+		70% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0;
+			transform: translateX(var(--wind-direction, -100vw)) translateY(50px);
+		}
+	}
+}

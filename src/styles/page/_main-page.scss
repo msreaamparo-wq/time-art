@@ -1,0 +1,292 @@
+#mainPage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+
+	.pane {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transform: scale(0.8);
+
+		.photo {
+			display: block;
+			position: absolute;
+			will-change: transform, box-shadow, border-color, width, height, opacity;
+
+			.img-wrapper {
+				position: relative;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width: 100%;
+				height: 100%;
+				background-color: #d9cdbc;
+				border: 4px ridge #ad943eb8;
+				border-radius: 2px;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+				will-change: transform, box-shadow, border-color, scale;
+				transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.5s ease, box-shadow 0.5s ease;
+				background: radial-gradient(circle, transparent 20%, #d9cdbc 20%, #d9cdbc 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #d9cdbc 20%, #d9cdbc 80%, transparent 80%, transparent) 30px 30px, linear-gradient(#f6f0e3 2.4px, transparent 2.4px) 0 -1.2px, linear-gradient(90deg, #f6f0e3 2.4px, #d9cdbc 2.4px) -1.2px 0;
+				background-size: 60px 60px, 60px 60px, 30px 30px, 30px 30px;
+
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: contain;
+					will-change: scale;
+					transition: box-shadow 0.5s ease;
+					box-shadow: inset 2px 8px 16px rgba(0, 0, 0, 0.5);
+				}
+
+				&:hover {
+					background-color: #796a55;
+					border-color: #ad943eb8;
+					background: radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent) 30px 30px, linear-gradient(#5c4f3d 2.4px, transparent 2.4px) 0 -1.2px, linear-gradient(90deg, #5c4f3d 2.4px, #796a55 2.4px) -1.2px 0;
+					background-size: 60px 60px, 60px 60px, 30px 30px, 30px 30px;
+				}
+			}
+
+			&.getting-high-res {
+				transform: translate(0);
+				z-index: 3000 !important;
+
+				.img-wrapper {
+					background-color: #796a55;
+					border-color: #ad943eb8;
+					background: radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent) 30px 30px, linear-gradient(#5c4f3d 2.4px, transparent 2.4px) 0 -1.2px, linear-gradient(90deg, #5c4f3d 2.4px, #796a55 2.4px) -1.2px 0;
+					background-size: 60px 60px, 60px 60px, 30px 30px, 30px 30px;
+
+					@keyframes ellipsis {
+						0% {
+							content: "Loading High-Res Image";
+						}
+
+						25% {
+							content: "Loading High-Res Image.";
+						}
+
+						50% {
+							content: "Loading High-Res Image..";
+						}
+
+						75% {
+							content: "Loading High-Res Image...";
+						}
+					}
+
+					&::after {
+						content: "Loading High-Res Image";
+						animation: ellipsis 2s infinite;
+						position: absolute;
+						top: 10px;
+						left: 10px;
+						width: auto;
+						height: auto;
+						font-size: 10px;
+						text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.8);
+						text-transform: uppercase;
+						font-weight: 600;
+						color: #fff;
+						z-index: 999999 !important;
+					}
+				}
+			}
+
+			.photo-info {
+				display: none;
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				padding: 10px;
+				width: 100%;
+				color: white;
+				text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+				pointer-events: none;
+				z-index: 6666 !important;
+			}
+
+			.photo-artist {
+				font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+				font-size: 12px;
+				margin-bottom: 10px;
+			}
+
+			.photo-title {
+				font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+				font-size: 18px;
+				line-height: 1.25;
+				font-weight: bold;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.additional-info {
+				display: none;
+				margin-top: 15px;
+				font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+				font-size: 12px;
+				line-height: 1.4;
+
+				hr {
+					border: 0;
+					border-top: 1px solid rgba(255, 255, 255, 0.4);
+					margin: 10px 0;
+				}
+
+				.info-item {
+					margin-bottom: 5px;
+				}
+			}
+
+			.social-share {
+				display: none;
+				margin-top: 15px;
+				font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+				font-size: 12px;
+				line-height: 1.4;
+
+				.share-text {
+					margin-bottom: 10px;
+				}
+
+				hr {
+					border: 0;
+					border-top: 1px solid rgba(255, 255, 255, 0.4);
+					margin: 10px 0;
+				}
+
+				a {
+					display: inline-block;
+					pointer-events: all;
+					color: #fff;
+					text-decoration: underline;
+					margin: 0 10px 0 0;
+				}
+			}
+
+			&.faded {
+				opacity: 0.15;
+				filter: blur(5px);
+				border: 1px solid rgba(255, 255, 255, 0.5);
+				pointer-events: none;
+			}
+
+			&.fullscreen {
+				z-index: 9999 !important;
+
+				.photo-title {
+					-webkit-line-clamp: none;
+				}
+
+				.photo-info {
+					display: block;
+					z-index: 100 !important;
+
+					.additional-info,
+					.social-share {
+						display: block;
+					}
+
+					@media (max-width: 1020px) {
+						transform: translate(0, 0) !important;
+						left: 0px;
+						bottom: -20px;
+					}
+
+					@media (max-width: 768px) {
+						transform: translate(0, 0) !important;
+						left: 0;
+						right: 0;
+						margin: 0 auto;
+					}
+				}
+
+				.img-wrapper {
+					z-index: 1000;
+					background-color: #796a55;
+					border-color: #ad943eb8;
+					background: radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #796a55 20%, #796a55 80%, transparent 80%, transparent) 30px 30px, linear-gradient(#5c4f3d 2.4px, transparent 2.4px) 0 -1.2px, linear-gradient(90deg, #5c4f3d 2.4px, #796a55 2.4px) -1.2px 0;
+					background-size: 60px 60px, 60px 60px, 30px 30px, 30px 30px;
+
+					&.zoomed {
+						transition: none;
+						background-color: transparent;
+						border-color: transparent;
+						background: transparent;
+						box-shadow: none;
+
+						img {
+							transition: none;
+							box-shadow: inset 0 0 0 rgba(0, 0, 0, 0);
+						}
+					}
+				}
+
+				&.zoomable {
+					.img-wrapper {
+						cursor: url('/images/scroll-to-zoom.svg') 60 10, grab !important;
+					}
+				}
+			}
+
+			&:hover:not(.fullscreen):not(.faded) {
+				z-index: 3000 !important;
+			}
+		}
+	}
+
+	&.show-exhibit {
+		pointer-events: initial;
+
+		.pane {
+			opacity: 1;
+			transform: scale(1);
+			transition: transform 0.5s ease, opacity 0.5s ease;
+		}
+	}
+}
+
+// The letter hangs on the wall like any other piece
+#mainPage .pane .photo.is-letter {
+	.img-wrapper {
+		background: #fbf8f1;
+		padding: 0;
+		container-type: size;
+
+		&:hover {
+			background: #f4eee2;
+		}
+	}
+
+	.letter-paper {
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		padding: 4.1cqh 8cqw;
+		color: #2c3550;
+		box-shadow: inset 2px 8px 16px rgba(0, 0, 0, 0.25);
+		background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(4.1cqh - 1px), rgba(90, 120, 190, .18) calc(4.1cqh - 1px), rgba(90, 120, 190, .18) 4.1cqh);
+
+		p {
+			margin: 0;
+			white-space: pre-wrap;
+			font-family: 'Homemade Apple', cursive;
+			font-size: min(2.15cqh, 4.6cqw);
+			line-height: 4.1cqh;
+		}
+	}
+
+	&.fullscreen .letter-paper {
+		overflow-y: auto;
+	}
+}

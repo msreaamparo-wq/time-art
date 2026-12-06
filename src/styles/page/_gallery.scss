@@ -1,0 +1,90 @@
+#gallery {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	background-color: #12121a;
+	will-change: background-color;
+	transition: background-color 0.5s ease;
+
+	// One soft tint per memory (the original tinted by art era)
+	&.tone-dawn { background-color: #c9c3d980; }
+	&.tone-rose { background-color: #d1bcc580; }
+	&.tone-sky { background-color: #b3c3d980; }
+	&.tone-blush { background-color: #d6c0c080; }
+	&.tone-lilac { background-color: #bdb5d180; }
+	&.tone-mint { background-color: #b3cbc780; }
+	&.tone-tulip { background-color: #9fb6e080; }
+
+	&.landing-page {
+		background-color: #12121a;
+
+		.instructions {
+			opacity: 1;
+		}
+	}
+}
+
+#gallery.landing-page {
+	&~#navbar {
+		.navbar-content {
+
+			.attribution,
+			.headphones {
+				display: block;
+			}
+
+			.more-link {
+				pointer-events: none;
+				opacity: 1;
+				transform: translateY(240px) scale(5.5);
+				transition: transform 0.5s ease-in-out, scale 0.5s ease-in-out;
+				border-radius: 5px;
+
+				.exhibit-label {
+					font-family: 'Cinzel', serif;
+					font-weight: 100;
+					text-transform: initial;
+					font-size: 13px;
+				}
+
+				@media (max-width: 768px) {
+					transform: translateY(250px) scale(1);
+
+					.exhibit-label {
+						font-size: 45px;
+					}
+				}
+			}
+
+			.player-wrapper {
+				display: none;
+				transform: translateY(0);
+
+				&::after {
+					display: none;
+				}
+
+				.player-label:not(.playing) {
+					pointer-events: none !important;
+				}
+			}
+		}
+
+		&~#timeline:not(.dialing) {
+
+			.instructions {
+				opacity: 1 !important;
+				transform: translateY(-10px);
+			}
+		}
+	}
+
+	.page-background {
+		filter: blur(0);
+	}
+}

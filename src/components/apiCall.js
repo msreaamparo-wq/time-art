@@ -86,6 +86,18 @@ export async function fetchArtworks(id) {
 
 	const loads = stop.photos.map((src, i) => {
 		const isLetter = src === 'letter';
+		if (src === 'capsule' || src.startsWith('reserved:')) {
+			const isCapsule = src === 'capsule';
+			return Promise.resolve({
+				objectID: `${stop.id}-${i + 1}`, special: isCapsule ? 'capsule' : 'reserved', primaryImageSmall: '',
+				reservedFor: isCapsule ? '' : src.slice('reserved:'.length),
+				date: stop.date,
+				title: isCapsule ? 'Time Capsule' : 'Reserved',
+				caption: isCapsule ? 'Sealed until our second anniversary.' : `Reserved for: ${src.slice('reserved:'.length)}`,
+				medium: isCapsule ? 'Sealed envelope' : 'Empty frame, waiting',
+				number: `No. ${i + 1} of ${stop.photos.length}`, note: stop.note,
+			});
+		}
 		const isQuestion = src === 'question';
 		if (isQuestion) {
 			return Promise.resolve({

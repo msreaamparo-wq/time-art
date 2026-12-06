@@ -31,3 +31,11 @@ test('together counter counts from Dec 19, 2025 in the Philippines', async () =>
   assert.equal(new Date(TOGETHER_SINCE).toISOString(), '2025-12-18T16:00:00.000Z');
   assert.equal(HEART_ROOMS.length, 10);
 });
+
+test('future wing sits past Today and the capsule opens on Dec 19, 2027', async () => {
+  const { FUTURE, getStop, CAPSULE_OPENS, HEART_ROOMS } = await import('../src/data.js');
+  assert.equal(getStop('future'), FUTURE);
+  assert.ok(FUTURE.photos.includes('capsule'));
+  assert.ok(!HEART_ROOMS.includes('future'));
+  assert.equal(new Date(CAPSULE_OPENS).toISOString(), '2027-12-18T16:00:00.000Z');
+});

@@ -1,4 +1,4 @@
-import { STOPS } from '../data.js';
+import { STOPS, FUTURE } from '../data.js';
 
 export function createDialer() {
 	return `
@@ -26,6 +26,9 @@ export function createDialer() {
 				`).join('\n\t\t\t')}
 				<li class="Today" data-year="Today" data-period="Today">
 					<span>Today</span>
+				</li>
+				<li data-year="${FUTURE.id}" data-period="future">
+					<span>${FUTURE.dial}</span>
 				</li>
 			</ul>
 		</div>

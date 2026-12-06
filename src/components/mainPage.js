@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
-import { openQuestion } from './surprises.js';
+import { openQuestion, openCapsule, openReserved } from './surprises.js';
 gsap.registerPlugin(Draggable, InertiaPlugin);
 let currentFullscreenPhoto = null;
 let wheelHandler = null;
@@ -30,6 +30,14 @@ function initDraggables() {
 			const photo = this.target;
 			if (photo.classList.contains('is-question')) {
 				openQuestion();
+				return;
+			}
+			if (photo.classList.contains('is-capsule')) {
+				openCapsule();
+				return;
+			}
+			if (photo.classList.contains('is-reserved')) {
+				openReserved(photo.dataset.reserved);
 				return;
 			}
 			const isFullscreen = photo.classList.contains('fullscreen');
@@ -597,7 +605,7 @@ export function createPhotos(artworks = []) {
 		return array;
 	};
 
-	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.isLetter || b.isQuestion ? 1 : 0) - (a.isLetter || a.isQuestion ? 1 : 0));
+	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.isLetter || b.isQuestion || b.special === 'capsule' ? 1 : 0) - (a.isLetter || a.isQuestion || a.special === 'capsule' ? 1 : 0));
 	if (isTablet) {
 		displayArtworks = displayArtworks.slice(0, 3);
 	}
@@ -678,13 +686,17 @@ export function createPhotos(artworks = []) {
 
 		const inner = artwork.isLetter
 			? `<div class="letter-paper"><p>${artwork.letter}</p></div>`
+			: artwork.special === 'capsule'
+				? `<div class="capsule-card"><span class="c-seal">✉</span><span class="c-title">Time capsule</span><span class="c-hint">Opens Dec 19, 2027</span></div>`
+			: artwork.special === 'reserved'
+				? `<div class="reserved-card"><span class="r-label">Reserved</span><span class="r-for">${artwork.reservedFor}</span></div>`
 			: artwork.isQuestion
 				? `<div class="question-card"><span class="q-seal">💙</span><span class="q-title">Open me last</span><span class="q-hint">tap gently</span></div>`
 				: `<img src="${artwork.primaryImageSmall}" alt="${artwork.title}, ${artwork.date}" />`;
-		const fixedSize = artwork.isLetter || artwork.isQuestion;
+		const fixedSize = artwork.isLetter || artwork.isQuestion || !!artwork.special;
 
 		photos += `
-			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}${artwork.isQuestion ? ' is-question' : ''}" data-id="${artwork.objectID}" style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${fixedSize ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
+			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}${artwork.isQuestion ? ' is-question' : ''}${artwork.special ? ` is-${artwork.special}` : ''}" data-id="${artwork.objectID}" data-reserved="${artwork.reservedFor || ''}" style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${fixedSize ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
 				<div class="img-wrapper">
 					${inner}
 				</div>

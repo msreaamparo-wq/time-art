@@ -51,7 +51,24 @@ Happy 1st anniversary. 💙
 
 export const SONG_URL = 'https://www.youtube.com/results?search_query=Best+Part+Daniel+Caesar';
 
-export const getStop = (id) => STOPS.find((s) => s.id === id);
+// A room from the future, past "Today" on the dial
+export const FUTURE = {
+	id: 'future', dial: '2027 ✦', date: 'December 19, 2027', title: 'The Future Wing',
+	caption: 'Frames saved for the photos we haven\'t taken yet.', tone: 'future', future: true,
+	note: 'Some of the best pieces in this gallery haven\'t happened yet.',
+	photos: [
+		'capsule',
+		'reserved:Our second anniversary',
+		'reserved:A place we haven\'t been yet',
+		'reserved:A Tuesday that turns into a favorite memory',
+	],
+};
+
+export const getStop = (id) => (id === FUTURE.id ? FUTURE : STOPS.find((s) => s.id === id));
+
+// The time capsule opens on our 2nd anniversary (Dec 19, 2027, 00:00 in the Philippines)
+export const CAPSULE_OPENS = Date.UTC(2027, 11, 18, 16, 0, 0);
+export const CAPSULE_MESSAGE = `If you're reading this, we made it to two. I knew we would. Let's go hang some new photos. 💙\n\n— Rea, writing to you from Year One`;
 
 // Together since the day she asked and he said yes (Dec 19, 2025, 00:00 in the Philippines)
 export const TOGETHER_SINCE = Date.UTC(2025, 11, 18, 16, 0, 0);

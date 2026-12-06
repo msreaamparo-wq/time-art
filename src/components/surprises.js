@@ -1,4 +1,4 @@
-import { TOGETHER_SINCE, HEART_ROOMS, SECRET_MESSAGE } from '../data.js';
+import { TOGETHER_SINCE, HEART_ROOMS, SECRET_MESSAGE, CAPSULE_OPENS, CAPSULE_MESSAGE } from '../data.js';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -236,6 +236,48 @@ export function openQuestion() {
 		`;
 		card.querySelector('button').focus();
 	});
+}
+
+/* ---------- the future wing ---------- */
+
+export function openCapsule(now = Date.now()) {
+	if (now >= CAPSULE_OPENS) {
+		petals(50, true);
+		showCard(`
+			<p class="card-kicker">Time capsule, opened</p>
+			<h2 class="card-title">Happy 2nd anniversary</h2>
+			<p class="card-body">${CAPSULE_MESSAGE}</p>
+			<button type="button" class="card-btn" data-close>Close</button>
+		`);
+		return;
+	}
+	const wrap = showCard(`
+		<p class="card-kicker">Sealed until December 19, 2027</p>
+		<h2 class="card-title">Not yet, my love</h2>
+		<p class="card-countdown" id="capsuleCount">${countdownText(CAPSULE_OPENS - Date.now())}</p>
+		<p class="card-small">This one opens on our second anniversary. Come back then, and bring me with you.</p>
+		<button type="button" class="card-btn" data-close>I'll wait</button>
+	`);
+	const el = wrap.querySelector('#capsuleCount');
+	const tick = setInterval(() => {
+		if (!document.body.contains(el)) return clearInterval(tick);
+		el.innerHTML = countdownText(CAPSULE_OPENS - Date.now());
+	}, 1000);
+}
+
+function countdownText(ms) {
+	const { days, hours, minutes, seconds } = togetherParts(Date.now() + ms, Date.now());
+	const cell = (n, label) => `<span class="cd-cell"><b>${String(n).padStart(2, '0')}</b><i>${label}</i></span>`;
+	return cell(days, 'days') + cell(hours, 'hours') + cell(minutes, 'min') + cell(seconds, 'sec');
+}
+
+export function openReserved(text) {
+	showCard(`
+		<p class="card-kicker">Reserved</p>
+		<h2 class="card-title">${text}</h2>
+		<p class="card-small">This frame is empty on purpose. We'll hang this one together.</p>
+		<button type="button" class="card-btn" data-close>Can't wait</button>
+	`);
 }
 
 /* ---------- room hook ---------- */

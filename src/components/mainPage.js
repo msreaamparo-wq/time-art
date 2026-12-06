@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
-import { openQuestion, openCapsule, openReserved } from './surprises.js';
+import { SPECIALS, openSpecial } from './pieces.js';
 gsap.registerPlugin(Draggable, InertiaPlugin);
 let currentFullscreenPhoto = null;
 let wheelHandler = null;
@@ -28,16 +28,8 @@ function initDraggables() {
 		},
 		onClick: function () {
 			const photo = this.target;
-			if (photo.classList.contains('is-question')) {
-				openQuestion();
-				return;
-			}
-			if (photo.classList.contains('is-capsule')) {
-				openCapsule();
-				return;
-			}
-			if (photo.classList.contains('is-reserved')) {
-				openReserved(photo.dataset.reserved);
+			if (photo.dataset.special) {
+				openSpecial(photo);
 				return;
 			}
 			const isFullscreen = photo.classList.contains('fullscreen');
@@ -251,7 +243,7 @@ function exitFullscreen() {
 	const fsCenterY = fsRect.top + fsRect.height / 2;
 	const fsWidth = fsRect.width;
 
-	const isLetter = photo.classList.contains('is-letter');
+	const isLetter = photo.classList.contains('is-letter') || !!photo.dataset.special;
 	if (photo._gsap.originalWidth) photo.style.width = isLetter ? `${parseFloat(photo.style.maxWidth)}px` : 'auto';
 	if (photo._gsap.originalHeight) photo.style.height = isLetter ? `${parseFloat(photo.style.maxHeight)}px` : 'auto';
 	if (photo._gsap.originalStyleMaxWidth) photo.style.maxWidth = photo._gsap.originalStyleMaxWidth;
@@ -605,7 +597,8 @@ export function createPhotos(artworks = []) {
 		return array;
 	};
 
-	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.isLetter || b.isQuestion || b.special === 'capsule' ? 1 : 0) - (a.isLetter || a.isQuestion || a.special === 'capsule' ? 1 : 0));
+	// Phones fit 3 pieces: the most important ones (letter, surprises) go first
+	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.priority || 1) - (a.priority || 1));
 	if (isTablet) {
 		displayArtworks = displayArtworks.slice(0, 3);
 	}
@@ -686,17 +679,13 @@ export function createPhotos(artworks = []) {
 
 		const inner = artwork.isLetter
 			? `<div class="letter-paper"><p>${artwork.letter}</p></div>`
-			: artwork.special === 'capsule'
-				? `<div class="capsule-card"><span class="c-seal">✉</span><span class="c-title">Time capsule</span><span class="c-hint">Opens Dec 19, 2027</span></div>`
-			: artwork.special === 'reserved'
-				? `<div class="reserved-card"><span class="r-label">Reserved</span><span class="r-for">${artwork.reservedFor}</span></div>`
-			: artwork.isQuestion
-				? `<div class="question-card"><span class="q-seal">💙</span><span class="q-title">Open me last</span><span class="q-hint">tap gently</span></div>`
+			: artwork.special
+				? SPECIALS[artwork.special].render(artwork.arg)
 				: `<img src="${artwork.primaryImageSmall}" alt="${artwork.title}, ${artwork.date}" />`;
-		const fixedSize = artwork.isLetter || artwork.isQuestion || !!artwork.special;
+		const fixedSize = artwork.isLetter || !!artwork.special;
 
 		photos += `
-			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}${artwork.isQuestion ? ' is-question' : ''}${artwork.special ? ` is-${artwork.special}` : ''}" data-id="${artwork.objectID}" data-reserved="${artwork.reservedFor || ''}" style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${fixedSize ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
+			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}${artwork.special ? ` is-${artwork.special}` : ''}" data-id="${artwork.objectID}"${artwork.special ? ` data-special="${artwork.special}" data-arg="${artwork.arg}"` : ''} style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${fixedSize ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
 				<div class="img-wrapper">
 					${inner}
 				</div>

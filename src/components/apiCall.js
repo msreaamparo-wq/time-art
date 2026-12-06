@@ -1,6 +1,7 @@
 import { createPhotos, initPhotoInteractions } from './mainPage.js';
 import { getStop, LETTER } from '../data.js';
 import { onRoomShown } from './surprises.js';
+import { specialFromSrc, SPECIALS } from './pieces.js';
 
 export async function makeApiCall(year, source) {
 	const storedYear = localStorage.getItem('currentYear');
@@ -86,24 +87,14 @@ export async function fetchArtworks(id) {
 
 	const loads = stop.photos.map((src, i) => {
 		const isLetter = src === 'letter';
-		if (src === 'capsule' || src.startsWith('reserved:')) {
-			const isCapsule = src === 'capsule';
+		const sp = specialFromSrc(src);
+		if (sp) {
+			const def = SPECIALS[sp.kind];
 			return Promise.resolve({
-				objectID: `${stop.id}-${i + 1}`, special: isCapsule ? 'capsule' : 'reserved', primaryImageSmall: '',
-				reservedFor: isCapsule ? '' : src.slice('reserved:'.length),
-				date: stop.date,
-				title: isCapsule ? 'Time Capsule' : 'Reserved',
-				caption: isCapsule ? 'Sealed until our second anniversary.' : `Reserved for: ${src.slice('reserved:'.length)}`,
-				medium: isCapsule ? 'Sealed envelope' : 'Empty frame, waiting',
-				number: `No. ${i + 1} of ${stop.photos.length}`, note: stop.note,
-			});
-		}
-		const isQuestion = src === 'question';
-		if (isQuestion) {
-			return Promise.resolve({
-				objectID: `${stop.id}-${i + 1}`, isQuestion: true, primaryImageSmall: '',
-				date: stop.date, title: 'Open Me Last', caption: 'One more thing before you go.',
-				medium: 'A question', number: `No. ${i + 1} of ${stop.photos.length}`, note: '',
+				objectID: `${stop.id}-${i + 1}`, special: sp.kind, arg: sp.arg, priority: def.priority,
+				primaryImageSmall: '', date: stop.date,
+				title: def.title(sp.arg), caption: def.caption(sp.arg), medium: def.medium,
+				number: `No. ${i + 1} of ${stop.photos.length}`, note: sp.kind === 'question' ? '' : stop.note,
 			});
 		}
 		const artwork = {
@@ -117,6 +108,7 @@ export async function fetchArtworks(id) {
 			medium: isLetter ? 'Ink on paper' : 'Photograph',
 			number: `No. ${i + 1} of ${stop.photos.length}`,
 			note: stop.note,
+			priority: isLetter ? 10 : 1,
 		};
 		if (isLetter) return Promise.resolve(artwork);
 		// Wait for the photo so it appears already loaded, like the original's fetch

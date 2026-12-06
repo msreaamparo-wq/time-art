@@ -12,7 +12,7 @@ test('11 stops, anniversary last with the letter', () => {
 
 test('every photo exists in public/', () => {
   for (const s of STOPS) for (const p of s.photos) {
-    if (p === 'letter' || p === 'question') continue;
+    if (!p.startsWith('/images/')) continue;
     assert.ok(existsSync(new URL('../public' + p, import.meta.url)), p);
   }
 });
@@ -38,4 +38,16 @@ test('future wing sits past Today and the capsule opens on Dec 19, 2027', async 
   assert.ok(FUTURE.photos.includes('capsule'));
   assert.ok(!HEART_ROOMS.includes('future'));
   assert.equal(new Date(CAPSULE_OPENS).toISOString(), '2027-12-18T16:00:00.000Z');
+});
+
+test('every non-photo piece is a known special', async () => {
+  const { STOPS, FUTURE } = await import('../src/data.js');
+  // pieces.js imports browser-only modules, so check the names it accepts here
+  const kinds = ['capsule', 'question', 'scratch', 'voice', 'booth', 'coupons'];
+  for (const s of [...STOPS, FUTURE]) for (const p of s.photos) {
+    if (p.startsWith('/images/') || p === 'letter' || p.startsWith('reserved:')) continue;
+    assert.ok(kinds.includes(p), p);
+  }
+  assert.ok(STOPS.at(-1).photos.includes('scratch'));
+  assert.ok(FUTURE.photos.includes('booth') && FUTURE.photos.includes('coupons'));
 });

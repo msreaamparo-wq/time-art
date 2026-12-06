@@ -1,6 +1,18 @@
 // Our year, stop by stop. Each stop is one "year" on the original dial.
 const img = (name) => `/images/us/${name}`;
 
+// Things Rea can fill in. Leave as null to hide the piece until it's ready.
+export const VOICE_NOTE = null; // e.g. '/audio/voice-note.m4a'
+export const SECRET_PHOTO = null; // e.g. '/images/us/secret.jpg'
+export const SCRATCH_REVEAL = 'Dinner date on me. You pick the place. 💙';
+export const COUPONS = [
+	'One free hug, anytime',
+	'Movie night, your pick',
+	"I'll cook for you",
+	'One whole day, just us',
+	'Win any argument (once)',
+];
+
 export const STOPS = [
 	{ id: 'nov19', note: "Neither of us knew it yet, but this was the first brushstroke.", dial: 'Nov 19', date: 'November 19, 2025', title: 'The Beginning',
 		caption: 'How it all started.', tone: 'dawn',
@@ -34,7 +46,7 @@ export const STOPS = [
 		photos: [img('month-08a.jpg'), img('month-08b.jpg'), img('month-08c.jpg'), img('month-08d.jpg')] },
 	{ id: 'anniversary', note: "The first wing is finished. The museum is not.", dial: 'Dec 19 ♡', date: 'December 19, 2026', title: 'Happy 1st Anniversary',
 		caption: 'One year of us, and the first wing of this gallery.', tone: 'tulip', finale: true,
-		photos: ['letter', img('dec19-yes.jpg'), img('blue-tulip-bouquet.png'), 'question'] },
+		photos: ['letter', img('dec19-yes.jpg'), img('blue-tulip-bouquet.png'), 'scratch', 'question', ...(VOICE_NOTE ? ['voice'] : [])] },
 ];
 
 export const LETTER = `To my love,
@@ -57,9 +69,10 @@ export const FUTURE = {
 	note: 'Some of the best pieces in this gallery haven\'t happened yet.',
 	photos: [
 		'capsule',
+		'booth',
+		'coupons',
 		'reserved:Our second anniversary',
-		'reserved:A place we haven\'t been yet',
-		'reserved:A Tuesday that turns into a favorite memory',
+		"reserved:A place we haven't been yet",
 	],
 };
 

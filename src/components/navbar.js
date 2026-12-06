@@ -10,7 +10,7 @@ export function createNavBar() {
 			<div class="link-wrapper middle">
 				<span id="moreLink" class="more-link">
 					<span id="exhibitLabel" class="exhibit-label">
-						Welcome to our time-traveling<br>love gallery
+						Our time-traveling<br>love gallery
 					</span>
 				</span>
 				<a id="playerWrapper" class="player-wrapper" href="${SONG_URL}" target="_blank" rel="noopener">

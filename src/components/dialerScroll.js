@@ -316,7 +316,7 @@ export function initDialerScroll() {
 		gallery.classList.add(tone);
 
 		if (year === 'Today') {
-			exhibitLabel.innerHTML = `Welcome to our time-traveling<br>love gallery`;
+			exhibitLabel.innerHTML = `Our time-traveling<br>love gallery`;
 		} else if (isMobile) {
 			exhibitLabel.innerHTML = `<i>↻</i> ${title}`;
 		} else {

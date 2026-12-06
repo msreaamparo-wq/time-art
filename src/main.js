@@ -6,6 +6,7 @@ import { createMainPage } from './components/mainPage.js'
 import { initDialerScroll } from './components/dialerScroll.js'
 import { initNavBar } from './components/navbarLogic.js'
 import { initKeyboard } from './components/keyboard.js'
+import { showTicket } from './components/surprises.js'
 
 localStorage.removeItem('currentYear');
 
@@ -25,4 +26,4 @@ document.querySelector('#app').innerHTML = `
 initDialerScroll()
 initNavBar()
 initKeyboard()
-
+showTicket()

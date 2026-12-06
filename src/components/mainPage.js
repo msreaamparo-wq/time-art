@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
+import { openQuestion } from './surprises.js';
 gsap.registerPlugin(Draggable, InertiaPlugin);
 let currentFullscreenPhoto = null;
 let wheelHandler = null;
@@ -27,6 +28,10 @@ function initDraggables() {
 		},
 		onClick: function () {
 			const photo = this.target;
+			if (photo.classList.contains('is-question')) {
+				openQuestion();
+				return;
+			}
 			const isFullscreen = photo.classList.contains('fullscreen');
 
 			if (isFullscreen) {
@@ -592,7 +597,7 @@ export function createPhotos(artworks = []) {
 		return array;
 	};
 
-	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.isLetter ? 1 : 0) - (a.isLetter ? 1 : 0));
+	let displayArtworks = shuffle([...artworks]).sort((a, b) => (b.isLetter || b.isQuestion ? 1 : 0) - (a.isLetter || a.isQuestion ? 1 : 0));
 	if (isTablet) {
 		displayArtworks = displayArtworks.slice(0, 3);
 	}
@@ -673,10 +678,13 @@ export function createPhotos(artworks = []) {
 
 		const inner = artwork.isLetter
 			? `<div class="letter-paper"><p>${artwork.letter}</p></div>`
-			: `<img src="${artwork.primaryImageSmall}" alt="${artwork.title}, ${artwork.date}" />`;
+			: artwork.isQuestion
+				? `<div class="question-card"><span class="q-seal">💙</span><span class="q-title">Open me last</span><span class="q-hint">tap gently</span></div>`
+				: `<img src="${artwork.primaryImageSmall}" alt="${artwork.title}, ${artwork.date}" />`;
+		const fixedSize = artwork.isLetter || artwork.isQuestion;
 
 		photos += `
-			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}" data-id="${artwork.objectID}" style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${artwork.isLetter ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
+			<div class="photo photo-${i + 1}${artwork.isLetter ? ' is-letter' : ''}${artwork.isQuestion ? ' is-question' : ''}" data-id="${artwork.objectID}" style="position: absolute; top: ${top}px; left: ${left}px; max-width: ${dimensions.width}px; max-height: ${dimensions.height}px; width: auto; height: auto;${fixedSize ? ` width: ${dimensions.width}px; height: ${dimensions.height}px;` : ''}">
 				<div class="img-wrapper">
 					${inner}
 				</div>
@@ -688,6 +696,7 @@ export function createPhotos(artworks = []) {
 						<div class="info-item">${artwork.caption}</div>
 						<div class="info-item">${artwork.medium}</div>
 						<div class="info-item">${artwork.number}</div>
+						${artwork.note ? `<div class="info-item curator-note">Curator's note: ${artwork.note}</div>` : ''}
 						<div class="info-item">From Rea, with love</div>
 					</div>
 				</div>

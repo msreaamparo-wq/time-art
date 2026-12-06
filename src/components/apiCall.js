@@ -1,5 +1,6 @@
 import { createPhotos, initPhotoInteractions } from './mainPage.js';
 import { getStop, LETTER } from '../data.js';
+import { onRoomShown } from './surprises.js';
 
 export async function makeApiCall(year, source) {
 	const storedYear = localStorage.getItem('currentYear');
@@ -38,6 +39,7 @@ export async function makeApiCall(year, source) {
 			photoPane.innerHTML = createPhotos(artworks);
 			// FINALIZE UI UPDATES
 			initPhotoInteractions();
+			onRoomShown(year, photoPane);
 			// CLEAN UP LOADING STATES
 			cleanUpLoadingStates()
 		} else {
@@ -58,6 +60,7 @@ export async function makeApiCall(year, source) {
 			photoPane.innerHTML = createPhotos(artworks);
 			// FINALIZE UI UPDATES
 			initPhotoInteractions();
+			onRoomShown(year, photoPane);
 			// CLEAN UP LOADING STATES
 			cleanUpLoadingStates()
 		}, 500);
@@ -83,6 +86,14 @@ export async function fetchArtworks(id) {
 
 	const loads = stop.photos.map((src, i) => {
 		const isLetter = src === 'letter';
+		const isQuestion = src === 'question';
+		if (isQuestion) {
+			return Promise.resolve({
+				objectID: `${stop.id}-${i + 1}`, isQuestion: true, primaryImageSmall: '',
+				date: stop.date, title: 'Open Me Last', caption: 'One more thing before you go.',
+				medium: 'A question', number: `No. ${i + 1} of ${stop.photos.length}`, note: '',
+			});
+		}
 		const artwork = {
 			objectID: `${stop.id}-${i + 1}`,
 			isLetter,
@@ -93,6 +104,7 @@ export async function fetchArtworks(id) {
 			caption: isLetter ? 'Read it slowly. Every word is yours.' : stop.caption,
 			medium: isLetter ? 'Ink on paper' : 'Photograph',
 			number: `No. ${i + 1} of ${stop.photos.length}`,
+			note: stop.note,
 		};
 		if (isLetter) return Promise.resolve(artwork);
 		// Wait for the photo so it appears already loaded, like the original's fetch
